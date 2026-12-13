@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <string name="app_name">SMS-кнопка</string>
+    <string name="app_subtitle">До трёх кнопок с подтверждением</string>
+
+    <!-- Экран настроек -->
+    <string name="buttons_title">Кнопки</string>
+    <string name="buttons_helper">До трёх кнопок: у каждой свой номер и текст. Виджету назначается одна из них.</string>
+    <string name="slot_title_format">Кнопка %1$d</string>
+    <string name="slot_button_configured">%1$d ✓</string>
+    <string name="settings_phone_label">Номер телефона</string>
+    <string name="settings_phone_helper">Можно с пробелами и дефисами — сохранится в формате +7…</string>
+    <string name="settings_message_label">Текст сообщения</string>
+    <string name="counter_format">Символов: %1$d · SMS: %2$d</string>
+    <string name="error_phone">Введите корректный номер: 6–15 цифр</string>
+    <string name="error_message">Введите текст сообщения</string>
+    <string name="error_message_too_long">Слишком длинное сообщение: максимум %1$d символов</string>
+    <string name="btn_save">Сохранить</string>
+    <string name="btn_test">Проверить отправку</string>
+    <string name="saved_format">Кнопка %1$d сохранена</string>
+
+    <!-- Разрешение -->
+    <string name="permission_title">Разрешение на SMS</string>
+    <string name="permission_granted_status">Разрешено — можно отправлять прямо из приложения.</string>
+    <string name="permission_denied_status">Разрешение не выдано — отправка пойдёт через приложение «Сообщения».</string>
+    <string name="permission_help">На Android 13+ SMS для приложений не из Play заблокированы. Если переключатель SMS не включается: «Настройки приложения» → меню ⋮ → «Разрешить ограниченные настройки», затем включите SMS. Если такого пункта нет — просто пользуйтесь отправкой через «Сообщения»: виджет откроет номер и текст, останется нажать «Отправить».</string>
+    <string name="permission_ok_button">Разрешено</string>
+    <string name="btn_grant">Разрешить</string>
+    <string name="btn_allow">Разрешить</string>
+    <string name="btn_open_app_settings">Настройки приложения</string>
+    <string name="permission_granted">Разрешение на SMS выдано</string>
+    <string name="permission_denied">Разрешение не выдано — SMS откроется в «Сообщениях»</string>
+    <string name="permission_rationale_title">Нужно разрешение на SMS</string>
+    <string name="permission_rationale_message">С разрешением приложение отправит SMS само. Без него откроется приложение «Сообщения» с готовым номером и текстом — останется нажать «Отправить» там.</string>
+    <string name="permission_settings_title">Разрешение заблокировано</string>
+    <string name="permission_settings_message">Переключатель SMS может быть заблокирован системой. В настройках приложения откройте меню ⋮ справа сверху → «Разрешить ограниченные настройки», затем включите «SMS». Или пользуйтесь отправкой через «Сообщения».</string>
+
+    <!-- Поведение -->
+    <string name="behavior_title">Поведение</string>
+    <string name="confirm_toggle">Спрашивать подтверждение</string>
+    <string name="confirm_toggle_helper">Выключите, чтобы не тратить лишнее нажатие: виджет сразу откроет «Сообщения» с готовым номером и текстом (или отправит SMS, если разрешение выдано).</string>
+
+    <!-- Виджет -->
+    <string name="widget_section_title">Виджет-иконка</string>
+    <string name="widget_section_text">Иконка размером с приложение. При добавлении выбирается, какая кнопка будет на ней. Нажатие открывает номер и текст.</string>
+    <string name="btn_pin_widget">Добавить виджет</string>
+    <string name="widget_pin_requested">Система предложит разместить иконку на главном экране</string>
+    <string name="widget_pin_dialog_title">Как добавить виджет</string>
+    <string name="widget_pin_manual">Удерживайте палец на свободном месте главного экрана → «Виджеты» → найдите «SMS-кнопка» → перетащите иконку. Затем выберите кнопку 1–3.</string>
+
+    <string name="widget_name">SMS-кнопка</string>
+    <string name="widget_description">Кнопка размером с иконку: SMS с подтверждением</string>
+    <string name="widget_short_label">SMS</string>
+    <string name="widget_label_format">SMS %1$d</string>
+    <string name="widget_not_configured_title">Настройте SMS-кнопку</string>
+    <string name="widget_content_description">%1$s. Нажмите, чтобы отправить SMS.</string>
+
+    <!-- Выбор кнопки для виджета -->
+    <string name="widget_config_title">Какая кнопка на виджете?</string>
+    <string name="widget_config_subtitle">Можно выбрать любую из трёх</string>
+    <string name="widget_config_slot">Кнопка %1$d — %2$s</string>
+    <string name="widget_config_slot_empty">Кнопка %1$d — не настроена</string>
+    <string name="widget_config_hint">Настроить номера и тексты можно в приложении.</string>
+
+    <!-- Подсказки -->
+    <string name="how_it_works_title">Как это работает</string>
+    <string name="how_it_works_text">1. Заполните номер и текст для кнопки 1 (и при желании для 2 и 3).\n2. Сохраните.\n3. Добавьте виджет-иконку и выберите кнопку.\n4. Нажмите иконку, проверьте номер и текст и отправьте.</string>
+    <string name="note_title">Важно</string>
+    <string name="note_text">SMS отправляется с вашего номера и оплачивается по тарифу оператора. Если подтверждение включено, без нажатия «Отправить» ничего не уходит.</string>
+
+    <!-- Окно подтверждения -->
+    <string name="dialog_title">Отправить SMS?</string>
+    <string name="dialog_subtitle">Проверьте номер и текст</string>
+    <string name="dialog_phone_label">Номер</string>
+    <string name="dialog_message_label">Текст</string>
+    <string name="dialog_hint_send">SMS уйдёт сразу после нажатия «Отправить». Отправка может быть платной.</string>
+    <string name="dialog_hint_open">Разрешение на SMS не выдано, поэтому откроется приложение «Сообщения» с готовым номером и текстом. Останется нажать «Отправить» там.</string>
+    <string name="btn_send">Отправить</string>
+    <string name="btn_open_messages">Открыть «Сообщения»</string>
+    <string name="btn_cancel">Отмена</string>
+    <string name="sending">Отправка…</string>
+    <string name="parts_info">%1$d SMS · %2$d симв.</string>
+    <string name="sent_to">SMS отправлено на %1$s</string>
+    <string name="send_failed_title">Не удалось отправить</string>
+    <string name="send_failed_message">Проверьте номер, сигнал сети и разрешение на SMS.</string>
+    <string name="sms_app_not_found">Не нашлось приложения для отправки SMS</string>
+
+</resources>

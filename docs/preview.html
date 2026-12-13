@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SMS-кнопка — превью интерфейса</title>
+<style>
+  :root{
+    --brand:#0f7b4f; --brand-soft:#e3f5ec; --ink:#141915; --muted:#6b7280;
+    --line:#e3e7eb; --bg:#f1f4f0; --surface:#ffffff;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+       font-family:"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;}
+  header{max-width:1180px;margin:0 auto;padding:36px 24px 8px}
+  header h1{margin:0;font-size:32px;letter-spacing:-.5px}
+  header p{margin:8px 0 0;color:var(--muted);font-size:15px}
+  .screens{display:flex;flex-wrap:wrap;gap:36px;justify-content:center;
+           padding:28px 24px 48px;max-width:1180px;margin:0 auto}
+  .screen-wrap{width:340px}
+  .caption{margin:14px 0 0;text-align:center;color:var(--muted);font-size:13px}
+  .phone{position:relative;width:340px;height:700px;background:#0d1210;
+         border-radius:42px;padding:9px;box-shadow:0 18px 40px rgba(20,30,24,.18)}
+  .phone .glass{position:relative;width:100%;height:100%;border-radius:34px;
+                overflow:hidden;background:var(--surface);display:flex;flex-direction:column}
+  .status{height:26px;flex:0 0 26px;display:flex;align-items:center;justify-content:space-between;
+          padding:0 18px;font-size:10px;font-weight:600;color:#111}
+  .home .status{color:#fff}
+  .status .right{display:flex;gap:4px;align-items:center}
+  .bar{width:12px;height:6px;border-radius:1px;background:currentColor;opacity:.85}
+  .battery{width:16px;height:8px;border:1px solid currentColor;border-radius:2px;position:relative}
+  .battery::after{content:"";position:absolute;right:-3px;top:2px;width:2px;height:4px;
+                  background:currentColor;border-radius:0 1px 1px 0}
+  .battery i{position:absolute;inset:1px;background:currentColor;border-radius:1px}
+
+  /* ---------- Настройки ---------- */
+  .settings{flex:1;overflow:hidden;padding:14px 16px 18px;background:var(--bg)}
+  .app-head{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+  .logo{width:44px;height:44px;border-radius:13px;background:var(--brand);display:grid;
+        place-items:center;color:#fff;font-size:20px}
+  .app-head h2{margin:0;font-size:19px;letter-spacing:-.3px}
+  .app-head p{margin:2px 0 0;font-size:10.5px;color:var(--muted)}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:20px;
+        padding:13px;margin-bottom:10px}
+  .card h3{margin:0;font-size:13.5px}
+  .card .sub{margin:3px 0 0;font-size:9px;color:var(--muted)}
+  .slots{display:flex;gap:6px;margin-top:10px}
+  .slot{flex:1;text-align:center;padding:7px 0;border:1px solid #c8cfc9;border-radius:10px;
+        font-size:11px;font-weight:600;color:#6b7280;background:transparent}
+  .slot.on{background:var(--brand);border-color:var(--brand);color:#fff}
+  .slot-title{margin:12px 0 8px;font-size:12px;font-weight:700}
+  .field{border:1px solid #c8cfc9;border-radius:10px;padding:6px 9px 5px;margin-bottom:8px}
+  .field .flabel{font-size:8px;color:var(--muted)}
+  .field .fvalue{font-size:11.5px;margin-top:1px}
+  .msgbox{min-height:44px;font-size:11px;line-height:1.35}
+  .counter{font-size:8.5px;color:var(--muted);text-align:right;margin:-2px 0 8px}
+  .btn{border:0;width:100%;border-radius:12px;padding:11px;font-size:12px;font-weight:600;
+       background:var(--brand);color:#fff;margin-bottom:7px}
+  .btn.ghost{background:transparent;color:var(--brand);border:1px solid #b9c9c0;margin-bottom:0}
+  .small{font-size:9px;color:var(--muted);line-height:1.4}
+  .link{display:inline-block;margin-top:7px;font-size:9px;font-weight:700;color:var(--brand)}
+  .switchrow{display:flex;align-items:center;justify-content:space-between;margin-top:8px;
+             font-size:11px}
+  .toggle{width:36px;height:20px;border-radius:10px;background:var(--brand);position:relative;flex:0 0 36px}
+  .toggle::after{content:"";position:absolute;right:2px;top:2px;width:16px;height:16px;
+                 border-radius:50%;background:#fff}
+
+  /* ---------- Главный экран ---------- */
+  .home{flex:1;position:relative;padding:0 14px;color:#fff;
+        background:linear-gradient(160deg,#0f3d24 0%,#106d46 55%,#0a2e1e 100%)}
+  .clock{margin-top:16px;text-align:center}
+  .clock .time{font-size:52px;font-weight:200;letter-spacing:-2px;line-height:1}
+  .clock .date{font-size:10.5px;opacity:.85;margin-top:4px}
+  .grid{display:grid;grid-template-columns:repeat(4,56px);gap:18px 12px;
+        justify-content:center;margin-top:24px}
+  .app{width:56px;height:56px;border-radius:17px;background:var(--c);
+       display:flex;align-items:center;justify-content:center;color:#fff;font-size:22px;
+       box-shadow:0 6px 14px rgba(0,0,0,.18)}
+  .app .g{width:18px;height:18px;border-radius:50%;background:rgba(255,255,255,.55)}
+  .app .g.sq{border-radius:5px}
+  .app .g.bars{width:22px;height:12px;border-radius:0;
+               background:linear-gradient(rgba(255,255,255,.55) 0 2px,transparent 2px 5px,
+                          rgba(255,255,255,.55) 5px 7px,transparent 7px 10px,
+                          rgba(255,255,255,.55) 10px 12px)}
+  .app.ours{background:linear-gradient(135deg,#17a06b,#0a5c3b);flex-direction:column;gap:1px}
+  .bubble{position:relative;width:22px;height:15px;background:#fff;border-radius:5px}
+  .bubble::after{content:"";position:absolute;left:4px;bottom:-5px;width:0;height:0;
+                 border-top:5px solid #fff;border-right:5px solid transparent}
+  .app.ours small{font-size:6px;font-weight:700;letter-spacing:.06em;line-height:1}
+  .dock{position:absolute;left:22px;right:22px;bottom:22px;display:flex;
+        justify-content:space-between}
+
+  /* ---------- Подтверждение ---------- */
+  .dialog-wrap{position:absolute;inset:0;background:rgba(8,14,10,.55);
+               display:flex;align-items:center;justify-content:center;padding:18px}
+  .dialog{width:100%;background:#fff;border-radius:24px;padding:18px;
+          box-shadow:0 20px 50px rgba(0,0,0,.4);color:#111}
+  .d-title{display:flex;align-items:center;gap:8px}
+  .d-title .ic{color:var(--brand);font-size:17px}
+  .d-title h3{margin:0;font-size:17px;letter-spacing:-.2px}
+  .d-sub{font-size:9.5px;color:var(--muted);margin:3px 0 11px 25px}
+  .hr{height:1px;background:var(--line);margin:0 0 10px}
+  .d-label{font-size:8px;letter-spacing:.6px;color:var(--muted);text-transform:uppercase}
+  .d-value{font-size:14px;font-weight:600;margin:2px 0 10px}
+  .d-msg{background:#eef2f6;border-radius:12px;padding:10px;font-size:11px;line-height:1.4}
+  .d-parts{font-size:9px;color:var(--muted);margin:5px 0 0}
+  .d-hint{font-size:9px;color:var(--muted);line-height:1.4;margin:9px 0 0}
+  .d-actions{display:flex;justify-content:flex-end;gap:6px;margin-top:12px}
+  .d-actions .tbtn,.d-actions .fbtn{border:0;border-radius:11px;padding:9px 12px;
+        font-size:11px;font-weight:600}
+  .d-actions .tbtn{background:transparent;color:var(--brand)}
+  .d-actions .fbtn{background:var(--brand);color:#fff}
+  .legend{max-width:1180px;margin:0 auto;padding:0 24px 40px;color:var(--muted);font-size:13px;line-height:1.6}
+  .legend code{background:#e6ebe6;border-radius:5px;padding:1px 5px;font-size:12px}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>SMS-кнопка</h1>
+  <p>Макет интерфейса: три кнопки с номером и текстом, виджеты-иконки и окно подтверждения.
+     Если разрешение на SMS недоступно, сообщение открывается в «Сообщениях».</p>
+</header>
+
+<main class="screens">
+
+  <!-- 1. Настройки -->
+  <section class="screen-wrap">
+    <div class="phone"><div class="glass">
+      <div class="status"><span>9:41</span><span class="right"><span class="bar"></span><span class="bar"></span><span class="battery"><i></i></span></span></div>
+      <div class="settings">
+        <div class="app-head">
+          <div class="logo">✉</div>
+          <div><h2>SMS-кнопка</h2><p>До трёх кнопок с подтверждением</p></div>
+        </div>
+
+        <div class="card">
+          <h3>Кнопки</h3>
+          <p class="sub">У каждой свой номер и текст</p>
+          <div class="slots">
+            <button class="slot on">1</button>
+            <button class="slot">2</button>
+            <button class="slot">3</button>
+          </div>
+          <div class="slot-title">Кнопка 1</div>
+          <div class="field"><div class="flabel">Номер телефона</div><div class="fvalue">+7 999 123-45-67</div></div>
+          <div class="field"><div class="flabel">Текст сообщения</div><div class="msgbox">Здравствуйте! Ваш заказ №1234 готов к выдаче.</div></div>
+          <div class="counter">Символов: 42 · SMS: 1</div>
+          <button class="btn">Сохранить</button>
+          <button class="btn ghost">Проверить отправку</button>
+        </div>
+
+        <div class="card">
+          <h3>Разрешение на SMS</h3>
+          <p class="small" style="margin-top:6px">Не выдано — отправка пойдёт через приложение «Сообщения».</p>
+          <p class="small" style="margin-top:6px">На Android 13+ SMS для приложений не из Play заблокированы.
+             Включить можно через ⋮ → «Разрешить ограниченные настройки».</p>
+          <span class="link">Настройки приложения</span>
+        </div>
+
+        <div class="card">
+          <h3>Поведение</h3>
+          <div class="switchrow"><span>Спрашивать подтверждение</span><span class="toggle"></span></div>
+          <p class="small" style="margin-top:8px">Выключите, чтобы виджет сразу открывал «Сообщения» с готовым текстом.</p>
+        </div>
+      </div>
+    </div></div>
+    <p class="caption">Настройки: три кнопки, номер и текст</p>
+  </section>
+
+  <!-- 2. Главный экран -->
+  <section class="screen-wrap">
+    <div class="phone"><div class="glass home">
+      <div class="status"><span>9:41</span><span class="right"><span class="bar"></span><span class="bar"></span><span class="battery"><i></i></span></span></div>
+      <div class="clock"><div class="time">9:41</div><div class="date">четверг, 11 декабря</div></div>
+
+      <div class="grid">
+        <div class="app" style="--c:#5b7c9c"><span class="g"></span></div>
+        <div class="app" style="--c:#b07c60"><span class="g sq"></span></div>
+        <div class="app ours"><i class="bubble"></i><small>SMS 1</small></div>
+        <div class="app" style="--c:#8c78a0"><span class="g"></span></div>
+
+        <div class="app" style="--c:#4e8c86"><span class="g sq"></span></div>
+        <div class="app ours"><i class="bubble"></i><small>SMS 2</small></div>
+        <div class="app" style="--c:#b08a4e"><span class="g"></span></div>
+        <div class="app" style="--c:#a8707a"><span class="g sq"></span></div>
+
+        <div class="app ours"><i class="bubble"></i><small>SMS 3</small></div>
+        <div class="app" style="--c:#8f7a96"><span class="g"></span></div>
+        <div class="app" style="--c:#6e8cab"><span class="g sq"></span></div>
+        <div class="app" style="--c:#b4966e"><span class="g bars"></span></div>
+      </div>
+
+      <div class="dock">
+        <div class="app" style="--c:#7c8794"><span class="g sq"></span></div>
+        <div class="app" style="--c:#b08a4e"><span class="g bars"></span></div>
+        <div class="app" style="--c:#a8707a"><span class="g"></span></div>
+        <div class="app" style="--c:#6b8f74"><span class="g sq"></span></div>
+      </div>
+    </div></div>
+    <p class="caption">Три виджета-иконки в общей сетке</p>
+  </section>
+
+  <!-- 3. Подтверждение -->
+  <section class="screen-wrap">
+    <div class="phone"><div class="glass home">
+      <div class="status"><span>9:41</span><span class="right"><span class="bar"></span><span class="bar"></span><span class="battery"><i></i></span></span></div>
+      <div class="clock"><div class="time">9:41</div><div class="date">четверг, 11 декабря</div></div>
+      <div class="grid">
+        <div class="app" style="--c:#5b7c9c"><span class="g"></span></div>
+        <div class="app" style="--c:#b07c60"><span class="g sq"></span></div>
+        <div class="app ours"><i class="bubble"></i><small>SMS 1</small></div>
+        <div class="app" style="--c:#8c78a0"><span class="g"></span></div>
+        <div class="app" style="--c:#4e8c86"><span class="g sq"></span></div>
+        <div class="app ours"><i class="bubble"></i><small>SMS 2</small></div>
+        <div class="app" style="--c:#b08a4e"><span class="g"></span></div>
+        <div class="app" style="--c:#a8707a"><span class="g sq"></span></div>
+        <div class="app ours"><i class="bubble"></i><small>SMS 3</small></div>
+        <div class="app" style="--c:#8f7a96"><span class="g"></span></div>
+        <div class="app" style="--c:#6e8cab"><span class="g sq"></span></div>
+        <div class="app" style="--c:#b4966e"><span class="g bars"></span></div>
+      </div>
+      <div class="dock">
+        <div class="app" style="--c:#7c8794"><span class="g sq"></span></div>
+        <div class="app" style="--c:#b08a4e"><span class="g bars"></span></div>
+        <div class="app" style="--c:#a8707a"><span class="g"></span></div>
+        <div class="app" style="--c:#6b8f74"><span class="g sq"></span></div>
+      </div>
+
+      <div class="dialog-wrap">
+        <div class="dialog">
+          <div class="d-title"><span class="ic">✉</span><h3>Отправить SMS?</h3></div>
+          <div class="d-sub">Проверьте номер и текст</div>
+          <div class="hr"></div>
+
+          <div class="d-label">Номер</div>
+          <div class="d-value">+7 999 123-45-67</div>
+
+          <div class="d-label">Текст</div>
+          <div class="d-msg">Здравствуйте! Ваш заказ №1234 готов к выдаче.</div>
+          <div class="d-parts">1 SMS · 42 симв.</div>
+          <div class="d-hint">Разрешение на SMS не выдано, поэтому откроется приложение «Сообщения»
+             с готовым номером и текстом.</div>
+
+          <div class="d-actions">
+            <button class="tbtn">Отмена</button>
+            <button class="fbtn">Открыть «Сообщения»</button>
+          </div>
+        </div>
+      </div>
+    </div></div>
+    <p class="caption">Подтверждение и переход в «Сообщения»</p>
+  </section>
+
+</main>
+
+<div class="legend">
+  <p><strong>Три кнопки.</strong> В настройках у каждой свой номер и текст. Виджет-иконка 1×1
+  привязывается к одной из кнопок при добавлении (1, 2 или 3) и на нажатие открывает окно
+  подтверждения. Если разрешение <code>SEND_SMS</code> выдано, SMS уходит сразу; если нет —
+  открывается стандартное приложение «Сообщения» с заполненными номером и текстом, и остаётся
+  нажать «Отправить» там. Подтверждение можно отключить — тогда виджет сразу открывает
+  «Сообщения».</p>
+</div>
+
+</body>
+</html>
